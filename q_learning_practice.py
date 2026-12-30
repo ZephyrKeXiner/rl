@@ -25,15 +25,23 @@ class Environment():
         
         return (next_state, reward, done)
     
+class Agent():
+    def __init__(self):
+        self.q_table = np.zeros((3,2))
+        self.gamma = 0.9
+        self.learning_rate = 0.1
+        self.epsilon = 0.2
+        
+    def choose_actions(self, epsilon):
+        p = np.random.randn()
+        if p < epsilon:
+            return np.random.choice(2)
+        else:
+            return np.argmax(np.mean(self.q_table, axis=0))
+        
+    def update(self, state, action, reward, next_state, done):
+        
+    
+            
+        
 env = Environment()
-
-print(env.step(1))
-print(env.step(0))
-print(env.total_reward)
-env.reset()
-print(env.step(1))
-print(env.step(1))
-print(env.total_reward)
-env.reset()
-print(env.step(0))
-print(env.total_reward)
