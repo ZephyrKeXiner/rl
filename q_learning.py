@@ -37,7 +37,7 @@ class Agent():
         self.learning_rate = learning_rate
         self.epsilon = epsilon
         
-    def choose_actions(self,state):
+    def choose_actions(self, state):
         p = np.random.random()
         if p < self.epsilon:
             return np.random.choice(self.q_table.shape[1])
