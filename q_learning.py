@@ -67,7 +67,7 @@ def train(episodes, env, agent):
             agent.update(state, action, reward, next_state, done)
             state = next_state
     
-        if run % 10000 == 0:
+        if run % 500 == 0:
             print(f"第{run}个epochs")
             print(agent.q_table)
 
